@@ -11,6 +11,7 @@
 Screenshot + extracted scores; saves per-IP immediately."""
 import json, os, re, sys, time
 
+HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import screen
 
