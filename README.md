@@ -85,6 +85,17 @@
 4. 入口层：把 `relay-entry/` 推到你的 GitHub，部署到任意免费 PaaS，设 `CONFIG_URL` 指向你的线路配置 JSON。
 5. 机房层：按 `references/platform-ledger-template.md` 建台账，验收过 `references/acceptance-checklist.md` 才算交付。
 
+### 一键筛选并绑定
+
+也可以直接运行 `scripts/bootstrap_bind.sh`：
+
+```bash
+cd scripts
+./bootstrap_bind.sh
+```
+
+脚本会在本地创建并保护 `creds.json`（权限 600），隐藏读取 API Key，依次执行 `setup → enum → screen → ippure_test → finalize`，并在 `scripts/out/` 生成客户端配置。若检测到已有 `winner`，默认停止以避免误换现役出口；确认要重新绑定时使用 `./bootstrap_bind.sh --replace-existing`。`--skip-ippure` 仅用于故障排查，不建议作为正式筛选流程。
+
 ### Render 部署模板
 
 本仓库根目录的 `render.yaml` 可用于 Render Blueprint 部署。创建服务后，在 Render 的环境变量中填写 `CONFIG_URL`，需要鉴权时再填写 `CONFIG_TOKEN`；不要把真实令牌、API Key、钱包种子或上游代理主机写入 Git 仓库。线路 JSON 的结构可参考 `relay-entry/config.example.json`。
