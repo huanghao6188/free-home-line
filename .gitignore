@@ -13,3 +13,6 @@ __pycache__/
 
 # node
 node_modules/
+
+# Local upstream config contains a credential-bearing hostname
+relay-entry/config.local.json
