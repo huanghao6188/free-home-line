@@ -1,0 +1,10 @@
+{
+  "lines": {
+    "example": {
+      "uuid": "00000000-0000-4000-8000-000000000000",
+      "path": "/ws-example",
+      "ur_host": "REPLACE_WITH_YOUR_UPSTREAM_HOST",
+      "ur_port": 443
+    }
+  }
+}

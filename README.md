@@ -85,6 +85,12 @@
 4. 入口层：把 `relay-entry/` 推到你的 GitHub，部署到任意免费 PaaS，设 `CONFIG_URL` 指向你的线路配置 JSON。
 5. 机房层：按 `references/platform-ledger-template.md` 建台账，验收过 `references/acceptance-checklist.md` 才算交付。
 
+### Render 部署模板
+
+本仓库根目录的 `render.yaml` 可用于 Render Blueprint 部署。创建服务后，在 Render 的环境变量中填写 `CONFIG_URL`，需要鉴权时再填写 `CONFIG_TOKEN`；不要把真实令牌、API Key、钱包种子或上游代理主机写入 Git 仓库。线路 JSON 的结构可参考 `relay-entry/config.example.json`。
+
+Render 服务成功启动后，先访问其根路径确认返回 200，再使用你自己的出口配置生成客户端 VLESS 链接。没有上游住宅出口配置时，Render 只能部署入口程序，不能形成可用的联网 VPN 链接。
+
 ## 目录
 
 ```
